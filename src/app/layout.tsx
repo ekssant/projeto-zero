@@ -110,6 +110,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="pt-BR" className={`${archivo.variable} h-full antialiased`}>
+      <meta name="color-scheme" content="light" />
       <body className="min-h-full flex flex-col bg-background text-text">
         <a
           href="#conteudo"

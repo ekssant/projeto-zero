@@ -64,7 +64,6 @@
     --background: #faf9f5;
     --foreground: #2d2b2b;
     --header-height: 4.5rem;
-    color-scheme: light;
   }
 
   * {
@@ -75,6 +74,7 @@
     scroll-behavior: smooth;
     scroll-padding-top: calc(var(--header-height) + 1rem);
     -webkit-text-size-adjust: 100%;
+    color-scheme: light;
   }
 
   body {
