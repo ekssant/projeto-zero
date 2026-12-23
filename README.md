@@ -3,7 +3,7 @@
 Plataforma digital de Psicopedagogia, Aprendizagem e Desenvolvimento Humano — conteúdo baseado em evidências científicas para famílias, educadores, estudantes e profissionais.
 
 **Versão:** 1.0 (MVP)  
-**Status:** Especificação inicial entregue  
+**Status:** Em produção — últimos ajustes em 23/12/2026  
 **Idioma:** Português brasileiro
 
 ---
@@ -23,15 +23,17 @@ Posicionamento: *Aprender em Foco — Ciência, compreensão e intervenção par
 
 | Tecnologia | Responsabilidade |
 |---|---|
-| Next.js App Router | Framework |
-| React 19 | Interface |
-| TypeScript | Tipagem |
+| Next.js App Router 16.4.6 | Framework |
+| React 19.3 | Interface |
+| TypeScript 5 | Tipagem |
 | Tailwind CSS 4 | Estilização |
 | shadcn/ui (base) | Componentes |
 | framer-motion (Motion) | Animações |
 | lucide-react | Ícones |
-| Zod | Validação de dados |
+| Zod 4 | Validação de dados |
 | gray-matter + marked | Leitura e renderização de artigos .mdx |
+| @next/mdx, @mdx-js/loader, @mdx-js/react | Suporte a MDX |
+| clsx, tailwind-merge, class-variance-authority | Utilitários de classe CSS |
 | next/cache (unstable_cache) | Cache de conteúdo em build time |
 | Vercel | Deploy |
 | GitHub | Versionamento |
@@ -84,7 +86,7 @@ Páginas institucionais vinculadas: Contato, Formação, Famílias, Educadores, 
 
 ### Pré-requisitos
 
-- Node.js >= 18 (recomendado 20 LTS)
+- Node.js 24.x
 - npm
 
 ### Instalação
@@ -112,6 +114,8 @@ A aplicação estará disponível em `http://localhost:3000`.
 
 Não há variáveis obrigatórias para a versão 1 (sem banco de dados, sem autenticação).
 
+O `.env.local` contém apenas variáveis locais de desenvolvimento; não é necessário para rodar o projeto.
+
 ---
 
 ## Produção (Vercel)
@@ -121,11 +125,13 @@ Não há variáveis obrigatórias para a versão 1 (sem banco de dados, sem aute
 3. A Vercel detecta Next.js automaticamente; use as configurações padrão (Build Command: `npm run build`, Output Directory: `.next`).
 4. O deploy é feito em cada push na branch principal.
 
-O `next.config.ts` já está configurado para produção (Turbopack, cache de componentes, pré-busca parcial).
+O `next.config.ts` já está configurado para produção (Turbopack, cache de componentes, pré-busca parcial). O deploy exige Node 24.x.
 
 ---
 
 ## Testes realizados
+
+Última validação completa: 17/11/2026 (veja `RELATORIO_TESTES.md`). Ajustes posteriores em 23/12/2026 (anonimização de telefone, correção de build, tema claro) não invalidam os testes, mas o relatório não cobre essas alterações específicas.
 
 - Build de produção: bem-sucedido (`npm run build`), sem erros de TypeScript.
 - Lint: limpo (`npm run lint`), sem erros.
