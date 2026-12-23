@@ -350,7 +350,7 @@ export default function Home() {
                       rel="noopener noreferrer"
                     >
                       <MessageCircle className="mr-2 h-4 w-4" aria-hidden="true" />
-                      WhatsApp {SITE.phoneDisplay}
+                      WhatsApp
                     </a>
                   </Button>
                   <Button

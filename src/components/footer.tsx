@@ -66,7 +66,7 @@ export default function Footer() {
                   className="inline-flex items-center gap-3 text-text transition-colors hover:text-primary"
                 >
                   <MessageCircle className="h-4 w-4 text-primary" aria-hidden="true" />
-                  WhatsApp {SITE.phoneDisplay}
+                  WhatsApp
                 </a>
               </li>
               <li>
@@ -82,11 +82,13 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href={`tel:${SITE.phoneE164}`}
+                  href={whatsappLink()}
                   className="inline-flex items-center gap-3 text-text transition-colors hover:text-primary"
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
                   <Phone className="h-4 w-4 text-primary" aria-hidden="true" />
-                  {SITE.phoneDisplay}
+                  WhatsApp
                 </a>
               </li>
               <li className="inline-flex items-center gap-3 text-muted-foreground">

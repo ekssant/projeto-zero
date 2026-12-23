@@ -13,7 +13,7 @@ import { SITE, whatsappLink } from "@/lib/site";
 export const metadata = {
   title: "Contato",
   description:
-    "Fale com o Núcleo Equilibra pelo WhatsApp (21) 97431-3984 ou Instagram @nucleo.equilibra. Atendimento presencial na Ilha do Governador, Rio de Janeiro.",
+    "Fale com o Núcleo Equilibra pelo WhatsApp ou Instagram @nucleo.equilibra. Atendimento presencial na Ilha do Governador, Rio de Janeiro.",
   alternates: { canonical: "/contato" },
 };
 
@@ -24,7 +24,7 @@ const channels = [
   {
     icon: MessageCircle,
     label: "WhatsApp",
-    value: SITE.phoneDisplay,
+    value: "Entre em contato",
     description: "Forma mais rápida de agendar e tirar dúvidas.",
     href: whatsappLink(),
     external: true,
@@ -40,10 +40,10 @@ const channels = [
   {
     icon: Phone,
     label: "Telefone",
-    value: SITE.phoneDisplay,
+    value: "Entre em contato",
     description: "Ligue em horário comercial.",
-    href: `tel:${SITE.phoneE164}`,
-    external: false,
+    href: whatsappLink(),
+    external: true,
   },
   {
     icon: MapPin,
