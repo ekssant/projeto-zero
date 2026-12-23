@@ -81,7 +81,6 @@ const jsonLd = {
   description:
     "Clínica de Psicologia e Psicopedagogia com avaliação e intervenção em dificuldades de aprendizagem, psicoterapia e apoio ao neurodesenvolvimento.",
   url: SITE.url,
-  telephone: SITE.phoneE164,
   areaServed: "Ilha do Governador, Rio de Janeiro - RJ",
   address: {
     "@type": "PostalAddress",
@@ -89,7 +88,7 @@ const jsonLd = {
     addressRegion: "RJ",
     addressCountry: "BR",
   },
-  sameAs: [SITE.instagramUrl, SITE.whatsappUrl],
+  sameAs: [SITE.instagramUrl],
   openingHoursSpecification: {
     "@type": "OpeningHoursSpecification",
     dayOfWeek: [

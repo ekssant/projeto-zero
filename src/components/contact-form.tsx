@@ -154,16 +154,7 @@ export function ContactForm() {
           <p className="flex items-start gap-2 rounded-xl bg-sage-light p-4 text-sm text-primary-dark">
             <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
             Abrimos o WhatsApp em uma nova aba. Se não abriu, toque em
-            “Enviar pelo WhatsApp” novamente ou use o número{" "}
-            <a
-              href={whatsappLink(text)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold underline"
-            >
-              (21) 97431-3984
-            </a>
-            .
+            “Enviar pelo WhatsApp” novamente.
           </p>
         )}
       </div>
