@@ -64,6 +64,7 @@
     --background: #faf9f5;
     --foreground: #2d2b2b;
     --header-height: 4.5rem;
+    color-scheme: light;
   }
 
   * {
