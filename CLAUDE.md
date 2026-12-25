@@ -1,52 +1,52 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Este arquivo orienta o Claude Code (claude.ai/code) no trabalho com o código deste repositório.
 
 @AGENTS.md
 
-## Commands
+## Comandos
 
 ```bash
-npm run dev     # dev server at http://localhost:3000
-npm run build   # production build, includes type checking
-npm start       # serve the production build
-npm run lint    # ESLint (lint one file: npx eslint src/path/file.tsx)
+npm run dev     # servidor de desenvolvimento em http://localhost:3000
+npm run build   # build de produção, inclui a checagem de tipos
+npm start       # serve o build de produção
+npm run lint    # ESLint (um arquivo só: npx eslint src/caminho/arquivo.tsx)
 ```
 
-There is no test framework or test script. Verify changes with lint, build, and a check of the affected routes on a running server. `package.json` requires Node 24.x (used by the Vercel deploy, which runs on every push to `main`).
+Não há framework nem script de testes. Valide as mudanças com lint, build e a conferência das rotas afetadas em um servidor rodando. O `package.json` exige Node 24.x (usado no deploy da Vercel, que acontece a cada push na `main`).
 
-## What this is
+## O projeto
 
-Marketing and educational site for **Núcleo Equilibra**, a psychology and psychopedagogy practice in Rio de Janeiro. All UI text and content is in Brazilian Portuguese. There is no database, auth, or API; the contact form only builds a WhatsApp link.
+Site institucional e educativo do **Núcleo Equilibra**, consultório de psicologia e psicopedagogia no Rio de Janeiro. Todos os textos da interface e o conteúdo são em português brasileiro. Não há banco de dados, autenticação nem API; o formulário de contato apenas monta um link de WhatsApp.
 
-`RELATORIO_TESTES.md` is a historical report from before the rebrand (the site was called "Aprender em Foco"). Where it disagrees with the code, follow the code.
+O `RELATORIO_TESTES.md` é um registro histórico anterior à mudança de marca (o site se chamava "Aprender em Foco"). Onde ele divergir do código, siga o código.
 
-## Architecture
+## Arquitetura
 
-**Two sources of site data:**
+**Duas fontes de dados do site:**
 
-- `src/lib/site.ts`: business data (name, URL, WhatsApp, Instagram, nav links, team, services, steps). Change it there, not in components. Some text still repeats it literally (footer links, JSON-LD and metadata in `src/app/layout.tsx`, contact form subjects, the CVV number).
-- `src/content/`: editorial data. `disorders.ts`, `interventions.ts`, `glossary.ts` and `references.ts` are typed arrays parsed with the Zod schemas in `schemas.ts` at import time, so invalid data fails the build. Records cite sources by `id` from `references.ts`; nothing checks that those ids exist.
+- `src/lib/site.ts`: dados do negócio (nome, URL, WhatsApp, Instagram, links de navegação, equipe, serviços, etapas). Altere ali, não nos componentes. Alguns textos ainda os repetem literalmente (links do rodapé, JSON-LD e metadata em `src/app/layout.tsx`, assuntos do formulário de contato, número do CVV).
+- `src/content/`: dados editoriais. `disorders.ts`, `interventions.ts`, `glossary.ts` e `references.ts` são arrays tipados, validados na importação pelos schemas Zod de `schemas.ts`, então dado inválido quebra o build. Os registros citam fontes pelo `id` de `references.ts`; nada verifica se esses ids existem.
 
-**Articles** are `src/content/articles/*.mdx`, but they are not compiled as MDX: `src/lib/content.ts` reads them with `gray-matter` and renders them with `marked`, so JSX in an article will not work. The `@next/mdx` and `@mdx-js/*` dependencies are unused. Missing frontmatter gets defaults, and the file name is the slug. `src/content/articles.ts` only re-exports from `lib/content.ts`.
+**Artigos** são os arquivos `src/content/articles/*.mdx`, mas não são compilados como MDX: `src/lib/content.ts` os lê com `gray-matter` e renderiza com `marked`, então JSX dentro de um artigo não funciona. As dependências `@next/mdx` e `@mdx-js/*` não são usadas. Campos ausentes no frontmatter recebem valores padrão, e o nome do arquivo vira o slug. `src/content/articles.ts` apenas reexporta `lib/content.ts`.
 
-**Adding content needs manual registration:**
+**Conteúdo novo exige registro manual:**
 
-- A new disorder also needs its slug in `generateStaticParams` in `src/app/transtornos/[slug]/page.tsx`, which is hardcoded.
-- A new static route needs an entry in `src/app/sitemap.ts`.
-- Search (`src/app/busca/page.tsx`) filters each content collection separately, so a new collection must be added there.
+- Um transtorno novo precisa também do slug no `generateStaticParams` de `src/app/transtornos/[slug]/page.tsx`, que é fixo no código.
+- Uma rota estática nova precisa de entrada em `src/app/sitemap.ts`.
+- A busca (`src/app/busca/page.tsx`) filtra cada coleção separadamente, então uma coleção nova deve ser incluída ali.
 
-**Rendering:** `next.config.ts` enables `cacheComponents` and `partialPrefetching`, which change how caching and request data work. `params` and `searchParams` are promises, and a page that reads `searchParams` must do so inside `<Suspense>` (see `src/app/busca/page.tsx`). Read the Next docs named in `AGENTS.md` before touching data loading or caching. Tailwind 4 runs through the `@tailwindcss/turbopack` loader configured there (there is no PostCSS or Tailwind config file).
+**Renderização:** o `next.config.ts` ativa `cacheComponents` e `partialPrefetching`, que mudam o funcionamento do cache e dos dados da requisição. `params` e `searchParams` são promises, e uma página que lê `searchParams` precisa fazer isso dentro de `<Suspense>` (veja `src/app/busca/page.tsx`). Leia a documentação do Next indicada no `AGENTS.md` antes de mexer em carregamento de dados ou cache. O Tailwind 4 roda pelo loader `@tailwindcss/turbopack` configurado nesse arquivo (não há configuração de PostCSS nem do Tailwind).
 
-**Styling:** design tokens live in the `@theme` block of `src/app/globals.css`, along with the `container-page`, `section-y` and `eyebrow` classes. The site is deliberately light-only (`color-scheme: light`); do not add dark mode. `src/components/ui/` holds the shadcn-style primitives.
+**Estilo:** os design tokens ficam no bloco `@theme` de `src/app/globals.css`, junto com as classes `container-page`, `section-y` e `eyebrow`. O site usa somente tema claro, de propósito (`color-scheme: light`); não adicione modo escuro. Os componentes base no estilo shadcn ficam em `src/components/ui/`.
 
-## Content rules
+## Regras de conteúdo
 
-The site covers health and education for children, so these are requirements, not style preferences:
+O site trata de saúde e educação de crianças, então estas são exigências, não preferências de estilo:
 
-- Never invent references, DOIs or research results. Leave `doi`/`url` null when unverifiable.
-- No self-diagnosis, clinical scoring or therapeutic promises.
-- Keep psychopedagogical assessment distinct from medical or psychological diagnosis.
-- ADHD (TDAH) is a neurodevelopmental disorder, not a specific learning disorder.
-- Do not collect or store clinical data (LGPD). Keep the CVV 188 crisis notice.
-- The phone number is intentionally not displayed; link to WhatsApp via `whatsappLink()`.
+- Nunca invente referências, DOIs ou resultados de pesquisa. Deixe `doi`/`url` nulos quando não for possível verificar.
+- Sem autodiagnóstico, pontuação clínica ou promessa terapêutica.
+- Mantenha a avaliação psicopedagógica distinta do diagnóstico médico ou psicológico.
+- TDAH é um transtorno do neurodesenvolvimento, não um transtorno específico de aprendizagem.
+- Não colete nem armazene dados clínicos (LGPD). Mantenha o aviso de crise com o CVV 188.
+- O número de telefone não é exibido de propósito; direcione ao WhatsApp com `whatsappLink()`.
