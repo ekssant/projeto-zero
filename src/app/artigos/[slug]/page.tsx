@@ -14,7 +14,7 @@ export async function generateStaticParams() {
 }
 
 interface ArtigoPageProps {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }
 
 export default async function ArtigoPage({
@@ -43,14 +43,19 @@ export default async function ArtigoPage({
         )}
         <div className="flex flex-wrap items-center gap-4 text-xs text-muted-foreground mb-8">
           <span>Por {article.author}</span>
-          <span>·</span>
-          <span>
-            {new Date(article.publishedDate ?? "").toLocaleDateString("pt-BR", {
-              day: "2-digit",
-              month: "long",
-              year: "numeric",
-            })}
-          </span>
+          {article.publishedDate && (
+            <>
+              <span>·</span>
+              <time dateTime={article.publishedDate}>
+                {new Date(article.publishedDate).toLocaleDateString("pt-BR", {
+                  day: "2-digit",
+                  month: "long",
+                  year: "numeric",
+                  timeZone: "UTC",
+                })}
+              </time>
+            </>
+          )}
           <span>·</span>
           <span>{article.readingTime} min de leitura</span>
         </div>

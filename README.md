@@ -1,9 +1,9 @@
-# Aprender em Foco
+# Núcleo Equilibra
 
-Plataforma digital de Psicopedagogia, Aprendizagem e Desenvolvimento Humano — conteúdo baseado em evidências científicas para famílias, educadores, estudantes e profissionais.
+Site de Psicologia e Psicopedagogia na Ilha do Governador (RJ): apresentação dos atendimentos e da equipe, com conteúdo baseado em evidências científicas para famílias, educadores, estudantes e profissionais.
 
 **Versão:** 1.0 (MVP)  
-**Status:** Em produção — últimos ajustes em 23/12/2026  
+**Status:** Em produção — últimos ajustes em 25/12/2026  
 **Idioma:** Português brasileiro
 
 ---
@@ -15,7 +15,7 @@ Portal que combina três dimensões:
 2. **Ciência:** conhecimentos científicos atualizados sobre cognição, desenvolvimento e transtornos de aprendizagem.
 3. **Prática profissional:** atuação psicopedagógica, processos de avaliação e possibilidades de intervenção.
 
-Posicionamento: *Aprender em Foco — Ciência, compreensão e intervenção para transformar a aprendizagem.*
+Posicionamento: *Equilíbrio para pensar, sentir e aprender.*
 
 ---
 
@@ -31,7 +31,7 @@ Posicionamento: *Aprender em Foco — Ciência, compreensão e intervenção par
 | framer-motion (Motion) | Animações |
 | lucide-react | Ícones |
 | Zod 4 | Validação de dados |
-| gray-matter + marked | Leitura e renderização de artigos .mdx |
+| gray-matter + marked | Leitura e renderização de artigos .mdx (sem compilação MDX) |
 | @next/mdx, @mdx-js/loader, @mdx-js/react | Suporte a MDX |
 | clsx, tailwind-merge, class-variance-authority | Utilitários de classe CSS |
 | next/cache (unstable_cache) | Cache de conteúdo em build time |
@@ -56,7 +56,9 @@ src/
 
 ## Módulos entregues (MVP — P0)
 
-- **Home** — hero, o que é Psicopedagogia, quando procurar atendimento, transtornos, ciência aplicada, fluxo de atendimento, conteúdos recentes, biblioteca científica, CTA de contato.
+- **Home** — apresentação, atendimentos, sinais de alerta, como funciona e contato.
+- **Equipe** — profissionais e formações.
+- **Artigos** — índice e páginas individuais.
 - **Psicopedagogia** — fundamentos, campos de atuação, fundamentos interdisciplinares.
 - **Atendimento** — fluxo do atendimento (8 etapas) e público atendido.
 - **Avaliação** — o que a avaliação investiga e o que ela não é (não é diagnóstico médico).
@@ -131,7 +133,7 @@ O `next.config.ts` já está configurado para produção (Turbopack, cache de co
 
 ## Testes realizados
 
-Última validação completa: 17/11/2026 (veja `RELATORIO_TESTES.md`). Ajustes posteriores em 23/12/2026 (anonimização de telefone, correção de build, tema claro) não invalidam os testes, mas o relatório não cobre essas alterações específicas.
+Última validação completa: 17/11/2026 (veja `RELATORIO_TESTES.md`). O relatório é anterior à mudança de marca e não cobre as alterações feitas depois dessa data.
 
 - Build de produção: bem-sucedido (`npm run build`), sem erros de TypeScript.
 - Lint: limpo (`npm run lint`), sem erros.

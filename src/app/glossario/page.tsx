@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { Search } from "lucide-react";
 import { SectionHeading } from "@/components/section-heading";
@@ -12,28 +13,26 @@ export const metadata = {
 };
 
 interface GlossarioPageProps {
-  searchParams: { [key: string]: string | string[] | undefined };
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }
 
-export default function GlossarioPage({
-  searchParams,
-}: GlossarioPageProps) {
-  const query = (searchParams.q as string) || "";
+async function GlossaryResults({ searchParams }: GlossarioPageProps) {
+  const { q: rawQuery } = await searchParams;
+  const query = typeof rawQuery === "string" ? rawQuery : "";
+  return <GlossaryContent query={query} />;
+}
+
+function GlossaryContent({ query }: { query: string }) {
   const results = searchGlossary(query);
 
   return (
-    <div className="flex flex-col min-h-screen background">
-      <main className="flex-grow">
-        <section className="px-4 py-12 lg:py-20">
-          <div className="mx-auto max-w-4xl">
-            <SectionHeading
-              title="Glossário"
-              description="Termos técnicos explicados de forma acessível, com definição, contexto e referências."
-            />
+    <>
+      <div className="px-4">
             <div className="mt-8 relative max-w-md mx-auto">
               <form action="/glossario" method="GET" className="relative">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                 <input
+                  key={query}
                   name="q"
                   type="search"
                   placeholder="Buscar um termo..."
@@ -48,8 +47,7 @@ export default function GlossarioPage({
                 </p>
               )}
             </div>
-          </div>
-        </section>
+      </div>
 
         <section className="px-4 py-16 lg:py-24">
           <div className="mx-auto max-w-3xl">
@@ -84,6 +82,26 @@ export default function GlossarioPage({
             </div>
           </div>
         </section>
+    </>
+  );
+}
+
+export default function GlossarioPage({ searchParams }: GlossarioPageProps) {
+  return (
+    <div className="flex flex-col min-h-screen background">
+      <main className="flex-grow">
+        <section className="px-4 py-12 lg:py-20">
+          <div className="mx-auto max-w-4xl">
+            <SectionHeading
+              title="Glossário"
+              description="Termos técnicos explicados de forma acessível, com definição, contexto e referências."
+            />
+          </div>
+        </section>
+
+        <Suspense fallback={<GlossaryContent query="" />}>
+          <GlossaryResults searchParams={searchParams} />
+        </Suspense>
 
         <div className="mx-auto max-w-7xl px-4 py-12 text-center">
           <p className="text-sm text-muted-foreground mb-4">

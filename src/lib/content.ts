@@ -55,10 +55,12 @@ async function getAllArticlesRaw(): Promise<ArticleWithBody[]> {
   }
 
   // Ordena por data de publicação decrescente
+  // Datas são opcionais: sem data, ordena por título
   return articles.sort(
     (a, b) =>
-      new Date(b.updatedDate || b.publishedDate || "").getTime() -
-      new Date(a.updatedDate || a.publishedDate || "").getTime(),
+      (b.updatedDate || b.publishedDate || "").localeCompare(
+        a.updatedDate || a.publishedDate || "",
+      ) || a.title.localeCompare(b.title, "pt-BR"),
   );
 }
 

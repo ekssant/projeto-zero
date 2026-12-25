@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { Search, BookOpen, Brain, Users, School } from "lucide-react";
 import { SectionHeading } from "@/components/section-heading";
@@ -23,13 +24,56 @@ export const metadata = {
 };
 
 interface BuscaPageProps {
-  searchParams: { [key: string]: string | string[] | undefined };
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }
 
-export default async function BuscaPage({
-  searchParams,
-}: BuscaPageProps) {
-  const query = (searchParams.q as string) || "";
+function SearchForm({ query }: { query: string }) {
+  return (
+    <form action="/busca" method="GET" className="relative">
+      <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+      <input
+        key={query}
+        name="q"
+        type="search"
+        placeholder="Buscar no portal..."
+        defaultValue={query}
+        className="w-full pl-9 pr-4 py-2.5 rounded-lg border border-border bg-background text-text focus:outline-none focus:ring-2 focus:ring-ring transition-colors text-lg"
+        aria-label="Busca global no portal"
+      />
+    </form>
+  );
+}
+
+export default function BuscaPage({ searchParams }: BuscaPageProps) {
+  return (
+    <div className="flex flex-col min-h-screen background">
+      <main className="flex-grow">
+        <section className="px-4 py-12 lg:py-20">
+          <div className="mx-auto max-w-2xl">
+            <SectionHeading
+              title="Busca global"
+              description="Pesquise artigos, transtornos, intervenções, conceitos do glossário e referências científicas."
+            />
+          </div>
+        </section>
+
+        <Suspense
+          fallback={
+            <div className="mx-auto w-full max-w-2xl px-4">
+              <SearchForm query="" />
+            </div>
+          }
+        >
+          <SearchResults searchParams={searchParams} />
+        </Suspense>
+      </main>
+    </div>
+  );
+}
+
+async function SearchResults({ searchParams }: BuscaPageProps) {
+  const { q: rawQuery } = await searchParams;
+  const query = typeof rawQuery === "string" ? rawQuery : "";
 
   const results: SearchResult[] = [];
 
@@ -107,7 +151,7 @@ export default async function BuscaPage({
           type: "referencia",
           title: r.title,
           description: `${r.authors} (${r.year}) - ${r.journal}`,
-          href: r.url || "#",
+          href: r.url || "/biblioteca",
         });
       }
     });
@@ -122,29 +166,10 @@ export default async function BuscaPage({
   };
 
   return (
-    <div className="flex flex-col min-h-screen background">
-      <main className="flex-grow">
-        <section className="px-4 py-12 lg:py-20">
-          <div className="mx-auto max-w-2xl">
-            <SectionHeading
-              title="Busca global"
-              description="Pesquise artigos, transtornos, intervenções, conceitos do glossário e referências científicas."
-            />
-            <div className="mt-8 relative">
-              <form action="/busca" method="GET" className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                <input
-                  name="q"
-                  type="search"
-                  placeholder="Buscar no portal..."
-                  defaultValue={query}
-                  className="w-full pl-9 pr-4 py-2.5 rounded-lg border border-border bg-background text-text focus:outline-none focus:ring-2 focus:ring-ring transition-colors text-lg"
-                  aria-label="Busca global no portal"
-                />
-              </form>
-            </div>
-          </div>
-        </section>
+    <>
+      <div className="mx-auto w-full max-w-2xl px-4">
+        <SearchForm query={query} />
+      </div>
 
         {query.trim() ? (
           <section className="px-4 py-16 lg:py-24">
@@ -212,7 +237,6 @@ export default async function BuscaPage({
             </div>
           </section>
         )}
-      </main>
-    </div>
+    </>
   );
 }
